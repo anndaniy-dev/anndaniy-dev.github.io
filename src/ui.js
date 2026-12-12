@@ -489,10 +489,12 @@ export class UI {
     const owned = !!item.owned;
     const equipped = !!item.equipped;
     const price = item.priceLabel || (item.price ? `$${item.price.toFixed(2)}` : 'Included');
-    const flag = equipped ? '<span class="flag">Equipped</span>' : (owned ? '<span class="flag">Owned</span>' : '');
+    const flag = equipped ? '<span class="flag">Equipped</span>'
+      : (owned ? '<span class="flag">Owned</span>' : (item.unavailable ? '<span class="flag">Soon</span>' : ''));
     let action = '';
     if (equipped) action = '<button class="btn ghost" disabled>Equipped</button>';
     else if (owned) action = `<button class="btn" data-equip="${item.id}">Equip</button>`;
+    else if (item.unavailable) action = '<button class="btn ghost" disabled>Coming soon</button>';
     else action = `<button class="btn primary" data-buy="${item.id}">Buy ${price}</button>`;
     return `<div class="cos-card${equipped ? ' equipped' : ''}">
       ${flag}

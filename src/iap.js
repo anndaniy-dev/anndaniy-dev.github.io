@@ -125,11 +125,16 @@ export async function refreshPurchases() {
 export function storeOut() {
   const items = IAP_CATALOG.map((item) => {
     const detail = iap.details.get(item.id);
+    const bundleOwned = item.category === 'bundle'
+      && (item.grants || []).every((id) => iap.owned.has(id));
+    const owned = item.category === 'bundle' ? bundleOwned : iap.owned.has(item.id);
+    const unavailable = item.price > 0 && !owned && !detail;
     return {
       ...item,
-      owned: iap.owned.has(item.id),
+      owned,
+      unavailable,
       equipped: item.category !== 'bundle' && iap.equipped[item.category] === item.id,
-      priceLabel: item.price ? formatPrice(detail, item.price) : 'Included',
+      priceLabel: item.price ? (unavailable ? 'Coming soon' : formatPrice(detail, item.price)) : 'Included',
     };
   });
   const equippedDetail = {};
