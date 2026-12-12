@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>INCOMING — Privacy</title>
+<meta name="theme-color" content="#070a12" />
+<link rel="icon" href="./assets/icon-192.png" />
+<style>
+  :root {
+    --bg: #070a12; --ink: #fff6e0; --dim: #a7adbd; --dimmer: #6c7385;
+    --yellow: #ffe14d; --orange: #ff5a1f; --line: rgba(255,225,77,.16);
+    --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    --display: "Arial Black", "Helvetica Neue", Impact, var(--font);
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); }
+  body {
+    min-height: 100dvh; padding: 56px 20px 80px;
+    background:
+      radial-gradient(70% 50% at 20% 0%, rgba(255,90,31,.16), transparent 70%),
+      radial-gradient(60% 50% at 90% 100%, rgba(255,225,77,.07), transparent 70%),
+      var(--bg);
+    line-height: 1.6;
+  }
+  main { max-width: 720px; margin: 0 auto; }
+  .brand { font-family: var(--display); font-size: 15px; letter-spacing: .14em; color: var(--yellow); text-transform: uppercase; }
+  h1 { font-family: var(--display); text-transform: uppercase; font-size: clamp(34px, 6vw, 54px); line-height: .95; margin: 18px 0 8px; letter-spacing: -.02em; }
+  .sub { color: var(--dim); margin: 0 0 36px; font-size: 14px; }
+  h2 { font-family: var(--display); text-transform: uppercase; font-size: 19px; letter-spacing: .02em; margin: 34px 0 8px; color: var(--ink); }
+  p, li { color: var(--dim); font-size: 14.5px; }
+  b { color: var(--ink); font-weight: 600; }
+  a { color: var(--yellow); }
+  ul { padding-left: 20px; }
+  .card { border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; background: rgba(12,14,24,.6); margin-top: 12px; }
+  .card p { margin: 6px 0; }
+  .back { display: inline-flex; align-items: center; gap: 8px; margin-top: 40px; padding: 11px 18px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-weight: 700; font-size: 13px; }
+  .back:hover { border-color: rgba(255,225,77,.5); }
+  .stamp { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; color: var(--dimmer); text-transform: uppercase; }
+  footer { margin-top: 48px; color: var(--dimmer); font-size: 12px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">INCOMING</div>
+  <h1>Privacy, in plain words</h1>
+  <p class="sub">Last updated: 11 December 2026 · This page describes the web build at incoming.game.</p>
+
+  <div class="card">
+    <p><b>The short version:</b> offline play needs no account and uploads nothing. If you use the live server (ranks, Streamer Mode, cosmetics), a device profile and your scores/purchases are stored on that server. Your clips are recorded on your device and only leave it when you choose to share them.</p>
+  </div>
+
+  <h2>What we store</h2>
+  <ul>
+    <li><b>Local (localStorage):</b> best scores, settings, and a random device profile token when you use live features.</li>
+    <li><b>Live server:</b> display name, daily scores, cloud save, plan status and owned cosmetics. No email or password is required in this build.</li>
+    <li><b>Payments:</b> card data is handled by the payment provider (Stripe/Paddle), never by the game. This build defaults to a demo checkout that charges nothing.</li>
+    <li><b>Challenge links:</b> a link may contain a <b>seed</b> (a number) so everyone replays the same storm. A seed is not personal data.</li>
+  </ul>
+
+  <h2>Clips and screenshots</h2>
+  <p>Highlight clips are rendered locally in your browser. They are stored in memory until you save or share them. Downloading or sharing is entirely your choice — we never receive the file.</p>
+
+  <h2>Headset and hand data</h2>
+  <p>In VR, the game reads head and hand poses through the WebXR API to let you catch objects and duck. This data is processed live on the device for gameplay only; it is not recorded or transmitted.</p>
+
+  <h2>Third parties</h2>
+  <p>This build has no analytics, no ad SDKs and no third-party trackers. Payments, when enabled, are processed by the configured provider. If anything changes, this page will say so before the change ships.</p>
+
+  <h2>Children</h2>
+  <p>The game is family-friendly and has no in-game chat or user-generated content. Streamer Mode chat is the streamer's own Twitch chat. Purchases are cosmetics only — no loot boxes, no random rewards. Parents can clear local scores by clearing site data; server-side data can be removed by contacting us.</p>
+
+  <h2>Contact</h2>
+  <p>Privacy questions: <a href="mailto:hello@incoming.game">hello@incoming.game</a>.</p>
+
+  <a class="back" href="./">← Back to INCOMING</a>
+  <footer>
+    <span class="stamp">INCOMING · web build · no headsets were harmed</span>
+  </footer>
+</main>
+</body>
+</html>

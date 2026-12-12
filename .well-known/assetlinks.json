@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "game.incoming.app",
+      "sha256_cert_fingerprints": [
+        "4A:B6:81:9E:94:E4:89:1B:9B:26:9F:32:69:B0:25:D5:E3:75:61:A1:A3:AE:2F:D2:A2:F9:8A:6C:95:FB:97:F4"
+      ]
+    }
+  }
+]
